@@ -1,0 +1,22 @@
+<ActionBar title="Buscar Artículos"></ActionBar>
+
+<GridLayout rows="auto, *" class="p-15">
+    <!-- Punto 2: Caja de texto y botón para buscar -->
+    <GridLayout row="0" columns="*, auto" class="m-b-15">
+        <TextField col="0" hint="Buscar artículo o autor..." [(ngModel)]="terminoBusqueda" class="input -border p-10 m-r-10"></TextField>
+        <Button col="1" text="Buscar" (tap)="buscar()" class="-primary"></Button>
+    </GridLayout>
+
+    <!-- Punto 7: Listado con ícono para guardar como favorito -->
+    <ListView row="1" [items]="resultados" class="list-group">
+        <ng-template let-item="item">
+            <FlexboxLayout justifyContent="space-between" alignItems="center" class="p-15">
+                <StackLayout flexGrow="1">
+                    <Label [text]="item.titulo" class="font-weight-bold" textWrap="true"></Label>
+                    <Label [text]="'Autor: ' + item.autor" class="text-muted"></Label>
+                </StackLayout>
+                <Label text="&#xf005;" class="fas text-warning p-10" fontSize="22" (tap)="guardarFavorito(item)"></Label>
+            </FlexboxLayout>
+        </ng-template>
+    </ListView>
+</GridLayout>
