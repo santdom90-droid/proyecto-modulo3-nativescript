@@ -1,0 +1,18 @@
+<ActionBar title="Home - Leer Ahora"></ActionBar>
+
+<StackLayout class="p-15">
+    <Label text="Artículos marcados para Leer Ahora (Redux Store)" class="h2 m-b-10" textWrap="true"></Label>
+
+    <!-- Punto 10: Listado reactivo conectado con async pipe al Store -->
+    <ListView [items]="leerAhora$ | async" class="list-group">
+        <ng-template let-item="item">
+            <FlexboxLayout justifyContent="space-between" alignItems="center" class="p-15">
+                <StackLayout flexGrow="1">
+                    <Label [text]="item.titulo" class="font-weight-bold" textWrap="true"></Label>
+                    <Label [text]="'Autor: ' + item.autor" class="text-muted"></Label>
+                </StackLayout>
+                <Button text="Quitar" (tap)="quitar(item.id)" class="-outline"></Button>
+            </FlexboxLayout>
+        </ng-template>
+    </ListView>
+</StackLayout>
