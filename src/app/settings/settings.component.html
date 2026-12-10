@@ -1,0 +1,14 @@
+<ActionBar title="Settings - Perfil"></ActionBar>
+
+<StackLayout class="p-20">
+    <Label text="Configuración de Usuario" class="h2 m-b-15"></Label>
+
+    <!-- Punto 6: Mostrar el nombre de usuario persistido -->
+    <Label [text]="'Usuario actual: ' + nombreUsuario" class="font-weight-bold m-b-10"></Label>
+
+    <!-- Punto 5: Formulario para editar y persistir en ApplicationSettings -->
+    <TextField hint="Escribe tu nombre de usuario..." [(ngModel)]="nombreUsuario" class="input -border p-10 m-b-15"></TextField>
+    <Button text="Guardar Usuario" (tap)="guardarUsuario()" class="-primary"></Button>
+
+    <Label *ngIf="mensajeGuardado" [text]="mensajeGuardado" class="text-primary m-t-15"></Label>
+</StackLayout>
