@@ -1,0 +1,18 @@
+<ActionBar title="Mis Favoritos"></ActionBar>
+
+<StackLayout class="p-15">
+    <Label text="Artículos guardados en Favoritos" class="h2 m-b-10"></Label>
+
+    <!-- Punto 8 y 9: Listado de favoritos con botón "Leer ahora" -->
+    <ListView [items]="favoritos" class="list-group">
+        <ng-template let-item="item">
+            <FlexboxLayout justifyContent="space-between" alignItems="center" class="p-15">
+                <StackLayout flexGrow="1">
+                    <Label [text]="item.titulo" class="font-weight-bold" textWrap="true"></Label>
+                    <Label [text]="'Autor: ' + item.autor" class="text-muted"></Label>
+                </StackLayout>
+                <Button text="Leer ahora" (tap)="leerAhora(item)" class="-primary"></Button>
+            </FlexboxLayout>
+        </ng-template>
+    </ListView>
+</StackLayout>
